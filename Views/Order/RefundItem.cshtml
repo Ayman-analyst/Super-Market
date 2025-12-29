@@ -1,0 +1,26 @@
+﻿<h2>Refund Item</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+<form asp-action="RefundItem" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">Order ID</label>
+        <input type="number" name="orderId" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Product ID</label>
+        <input type="number" name="productId" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Quantity</label>
+        <input type="number" name="quantity" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-warning">Refund Item</button>
+</form>

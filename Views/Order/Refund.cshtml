@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Refund Options";
+}
+
+<h2>Refund Options</h2>
+
+<div class="d-flex flex-column gap-3">
+    <a asp-controller="Order" asp-action="RefundOrder" class="btn btn-danger btn-lg">
+        Refund Order
+    </a>
+
+    <a asp-controller="Order" asp-action="RefundItem" class="btn btn-warning btn-lg">
+        Refund Item
+    </a>
+
+</div>

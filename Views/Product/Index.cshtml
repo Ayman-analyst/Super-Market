@@ -1,0 +1,24 @@
+﻿@model List<Product>
+
+<h2>Products</h2>
+
+<div class="mb-3">
+    <label>Select Category</label>
+
+    @Html.DropDownList(
+    "categoryDropdown",
+     ViewBag.Categories as SelectList,
+     "All Categories",
+     new { @class = "form-control", id = "categoryDropdown" }
+        )
+</div>
+
+<!-- Container for the product table + URL for AJAX -->
+<div id="productTable"
+     data-filter-url="@Url.Action("FilterByCategory", "Product")">
+    @await Html.PartialAsync("_ProductTable", Model)
+</div>
+
+@section Scripts {
+    <script src="/js/Product/ProductRefresh.js"></script>
+}

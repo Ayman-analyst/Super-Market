@@ -1,0 +1,71 @@
+﻿<h2>Add Order Item</h2>
+
+<div class="container">
+    <form id="orderForm" method="post" asp-action="AddItem">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <select class="form-control productSelect">
+                            <option value="">-- Select Product --</option>
+                            @* get products that passed to view from Controller *@
+                            @foreach (var p in ViewBag.Products as SelectList)
+                            {
+                                <option value="@p.Value">@p.Text</option>
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        @* decrement Btn *@
+                        <button type="button" id="decrementBtn" class="btn btn-sm btn-secondary">-</button>
+                        <span id="quantityValue">1</span>
+                        <input type="hidden" id="quantityHidden" value="1" />
+                        @* increment Btn *@
+                        <button type="button" id="incrementBtn" class="btn btn-sm btn-secondary">+</button>
+                    </td>
+                    <td>
+                        <input type="number" class="form-control" id="priceInput" readonly />
+                        <input type="hidden" id="priceHidden" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Buttons -->
+        <div class="d-flex mb-3">
+            <button type="button" id="addItemBtn" class="btn btn-primary me-2">
+                Add Item
+            </button>
+            <button type="submit" name="action" value="FinishOrder" class="btn btn-success">
+                Finish Order
+            </button>
+        </div>
+        @* selected items card *@
+        <h4>Selected Items</h4>
+        <table class="table table-striped" id="selectedItemsTable">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/Order/CreateOrder.js"></script>
+}

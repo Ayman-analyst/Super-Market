@@ -1,0 +1,13 @@
+﻿@model Super_Market.Models.Order
+
+<h2 class="text-center">Order Bill</h2>
+<hr />
+
+<div>
+    <p><strong>Order ID:</strong> @Model.OrderId</p>
+    <p><strong>Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+    <p><strong>Total Price:</strong> @Model.TotalPrice</p>
+</div>
+
+<br />
+<a class="btn btn-primary" href="/Order/AddItem">Back to Orders</a>

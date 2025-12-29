@@ -1,0 +1,14 @@
+﻿@model List<Super_Market.Models.Category>
+
+<h2>Categories</h2>
+
+<div class="d-flex flex-wrap  gap-5">
+    @foreach (var category in Model)
+    {
+        <a href="@Url.Action("Index", "Product", new { categoryId = category.CategoryId })"
+           class="btn btn-primary btn-lg custom-btn">
+            @category.CategoryName
+        </a>
+
+    }
+</div>
